@@ -1,0 +1,271 @@
+/* M5-VE: one semantic visual layer above the original component styles.
+   M4 R1 camera, canvas, imagery, geometry, scene gradients and animation remain unchanged. */
+:root{
+ --ui-primary:#f1f1ed; --ui-secondary:#c6c7c2; --ui-meta:#a3adb2;
+ --ui-action:#86d1e6; --ui-action-ink:#131414;
+ --ui-line:#30383c; --ui-boundary:#69777e;
+ --ui-panel:#1a1b1b; --ui-raised:#202729;
+ --gutter:clamp(1.25rem,5.5vw,5.5rem)
+}
+body:has(.stage){
+ --bg:#090b0d;--ink:var(--ui-primary);--sub:var(--ui-secondary);
+ --dim:var(--ui-meta);--signal:var(--ui-action);--edge:var(--ui-boundary);--wash:var(--ui-line);
+ background:#090b0d;color:var(--ui-primary)
+}
+body:has(.stage) .atlas{background:#090b0d}
+/* All original M4 R1 grade values, including scene opacity and responsive grade, are preserved. */
+body:has(.stage) .grade{background:linear-gradient(90deg,rgba(5,6,7,.97) 0%,rgba(5,6,7,.88) 25%,rgba(5,6,7,.38) 49%,transparent 76%),linear-gradient(0deg,rgba(5,6,7,.91),transparent 31%)}
+body:has(.stage) .grain{opacity:.06}
+body:has(.stage) .mast{background:linear-gradient(#08090be8,transparent);border-color:#e1e1d925}
+body:has(.stage) .eyebrow{color:var(--ui-meta);letter-spacing:.13em}
+body:has(.stage) .eyebrow i{background:var(--ui-action);box-shadow:none}
+body:has(.stage) .intro h1{font-size:clamp(4.7rem,8.4vw,8.3rem);letter-spacing:-.075em;line-height:.92}
+body:has(.stage) .intro h1 span{color:var(--ui-action)}
+body:has(.stage) .intro-copy{font-size:clamp(1.08rem,1.45vw,1.32rem);line-height:1.5;max-width:39ch;letter-spacing:-.015em}
+body:has(.stage) .act h2{letter-spacing:-.055em;line-height:1.02;color:var(--ui-primary)}
+body:has(.stage) .focus h2{font-size:clamp(2.45rem,4.55vw,4.4rem)}
+body:has(.stage) .about{border-color:var(--ui-line)}
+body:has(.stage) .focus-questions{border-color:var(--ui-line)}
+body:has(.stage) .focus-questions li{color:var(--ui-primary);border-color:var(--ui-line)}
+body:has(.stage) .focus-questions li::before{color:var(--ui-meta)}
+body:has(.stage) .text-link{border-color:var(--ui-action);color:var(--ui-action)}
+body:has(.stage) .text-link:hover{color:var(--ui-primary);border-color:var(--ui-primary)}
+body:has(.stage) .section-link::after{color:var(--ui-action)}
+body:has(.stage) .flight-career{
+ background:var(--ui-action);color:var(--ui-action-ink);border-color:var(--ui-action);border-radius:2px
+}
+body:has(.stage) .flight-career::after{color:var(--ui-action-ink)}
+body:has(.stage) .flight-career:hover{
+ background:var(--ui-primary);color:var(--ui-action-ink);border-color:var(--ui-primary)
+}
+body:has(.stage) .explore-routes a{
+ background:#151617ed;border-color:var(--ui-boundary);border-radius:2px;color:var(--ui-secondary)
+}
+body:has(.stage) .explore-routes a i{color:var(--ui-action)}
+body:has(.stage) .explore-routes a:hover{background:var(--ui-raised);color:var(--ui-action);border-color:var(--ui-action)}
+/* Chapter chrome: blue communicates location or an available action, never ornament. */
+body:has(.stage) .rail{background:var(--ui-boundary);top:22px;bottom:22px}
+body:has(.stage) .progress-fill{background:var(--ui-action)}
+body:has(.stage) .scene-indicator button{width:44px;height:44px}
+body:has(.stage) .scene-indicator i{border-color:var(--ui-boundary);background:#18191a;box-shadow:none}
+body:has(.stage) .scene-indicator button[aria-current] i{background:var(--ui-action);border-color:var(--ui-action);box-shadow:none}
+body:has(.stage) .scene-indicator button:not([aria-current]):hover i{background:var(--ui-primary);border-color:var(--ui-primary);box-shadow:none}
+body:has(.stage) .chapter-controls button{
+ width:44px;height:44px;background:#18191ae8;color:var(--ui-action);border-color:var(--ui-boundary);border-radius:2px
+}
+body:has(.stage) .chapter-controls button:hover:not([aria-disabled=true]){
+ background:var(--ui-raised);color:var(--ui-action);border-color:var(--ui-action)
+}
+body:has(.stage) .chapter-controls button[aria-disabled=true]{color:var(--ui-meta);border-color:var(--ui-line);opacity:.55}
+body:has(.stage) .coordinate{color:var(--ui-meta)}
+body:has(.stage) .scroll-note{color:var(--ui-meta)}
+/* Use the existing bottomline note for meaningful input gates; no additional widget. */
+.live .stage[data-input-state="flight-hold"] .scroll-note,
+.live .stage[data-input-state="wait-quiet"] .scroll-note{
+ display:block;color:var(--ui-meta);min-width:0;max-width:min(32ch,42vw);
+ font-size:.66rem;line-height:1.35;letter-spacing:.035em;overflow-wrap:anywhere
+}
+body:has(.stage) .sources button{color:var(--ui-meta);min-height:44px}
+body:has(.stage) .sources button:hover,
+body:has(.stage) .sources button[aria-expanded=true]{color:var(--ui-action)}
+body:has(.stage) #city-credits{background:#171818;border-color:var(--ui-boundary);color:var(--ui-secondary)}
+body:has(.stage) #city-credits a{color:var(--ui-action)}
+/* M6 inside pages: near-black reading plane, distinct matching top/bottom chrome. */
+body:has(.site-head){
+ --fg:var(--ui-primary);--sub:var(--ui-secondary);--accent:var(--ui-action);
+ --border:var(--ui-line);--pale:var(--ui-panel);--solid:#1b1c1c;
+ --paper:#101112;--shadow:none;--nav:#191D21;
+ color-scheme:dark;color:var(--fg);background:#101112
+}
+body:has(.site-head) main a{color:var(--ui-action)}
+body:has(.site-head) main a:hover{color:var(--ui-primary)}
+body:has(.site-head) main a:not(.solid,.quiet){text-underline-offset:.23em}
+body:has(.site-head) .site-head{color:var(--ui-primary);background:#191D21;border-color:var(--ui-line)}
+body:has(.site-head) .site-head .mast{
+ background:#191D21;--sub:var(--ui-secondary);--signal:var(--ui-action);
+ --edge:var(--ui-boundary);color:var(--ui-primary)
+}
+body:has(.site-head) .site-head .mast .wordmark img{filter:invert(1)}
+/* Shared header controls use the same tokens whether over the city or indoors. */
+.mast nav a{
+ position:relative;color:var(--ui-secondary);min-height:44px;min-width:44px;justify-content:center
+}
+.mast nav a:hover,.mast nav a[aria-current]{color:var(--ui-action)}
+.mast nav a[aria-current]::after{
+ content:"";position:absolute;bottom:.19rem;left:0;right:0;height:1px;
+ border-radius:1px;background:var(--ui-action)
+}
+body:has(.stage) .mast .language,
+body:has(.site-head) .site-head .mast .language{
+ min-width:44px;min-height:44px;background:#1b1c1ce8;
+ color:var(--ui-primary);border-color:var(--ui-boundary)
+}
+body:has(.stage) .mast .language:hover,
+body:has(.site-head) .site-head .mast .language:hover{
+ background:var(--ui-raised);color:var(--ui-action);border-color:var(--ui-action)
+}
+body:has(.site-head) .subnav-band{background:#14171A;border-color:var(--ui-line)}
+body:has(.site-head) .subnav a{color:var(--ui-secondary);min-height:44px;min-width:44px}
+body:has(.site-head) .subnav a:hover,body:has(.site-head) .subnav a[aria-current]{
+ color:var(--ui-action);border-color:var(--ui-action)
+}
+body:has(.site-head) .hero{max-width:65rem;gap:1.15rem}
+body:has(.site-head) h1{font-size:clamp(2.8rem,6.8vw,6.1rem);letter-spacing:-.055em;line-height:1.03}
+body:has(.site-head) h2,body:has(.site-head) h3{letter-spacing:-.04em;color:var(--ui-primary)}
+body:has(.site-head) .hero p{max-width:57ch;line-height:1.6}
+body:has(.site-head) .shell{width:min(78rem,calc(100% - 2 * var(--gutter)))}
+body:has(.site-head) .card:not(.project),body:has(.site-head) .role,body:has(.site-head) .contact-item{
+ background:transparent;border:0;border-top:1px solid var(--ui-line);border-radius:0;box-shadow:none;padding:1.15rem 0
+}
+body:has(.site-head) .grid{column-gap:clamp(1.25rem,3vw,3rem);row-gap:1.6rem}
+body:has(.site-head) .project{border-radius:0;box-shadow:none;background:var(--ui-panel);border-color:var(--ui-line)}
+body:has(.site-head) .period,body:has(.site-head) .meta,body:has(.site-head) .crumb,body:has(.site-head) .crumb a{
+ color:var(--ui-meta)
+}
+body:has(.site-head) .crumb a:hover{color:var(--ui-action)}
+body:has(.site-head) .project .pill{color:var(--ui-meta);border-color:var(--ui-line)}
+body:has(.site-head) .media-large{background:#101111;border-color:var(--ui-line)}
+body:has(.site-head) .solid{
+ background:var(--ui-action);border-color:var(--ui-action);color:var(--ui-action-ink);border-radius:2px
+}
+body:has(.site-head) .solid:hover{
+ background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-action-ink)
+}
+body:has(.site-head) .quiet{
+ background:transparent;color:var(--ui-secondary);border-color:var(--ui-boundary);border-radius:2px
+}
+body:has(.site-head) .quiet:hover{
+ background:var(--ui-raised);color:var(--ui-action);border-color:var(--ui-action)
+}
+body:has(.site-head) .contact-row{color:var(--ui-primary);border-radius:2px}
+body:has(.site-head) .contact-row:hover{background:var(--ui-raised)}
+body:has(.site-head) .contact-row[data-copied=true]{
+ background:var(--ui-raised);box-shadow:inset 2px 0 var(--ui-action)
+}
+body:has(.site-head) .contact-value{color:var(--ui-secondary)}
+body:has(.site-head) .copy-label,body:has(.site-head) .copy-status{color:var(--ui-action)}
+body:has(.site-head) .footer{border-color:var(--ui-line);color:var(--ui-meta)}
+/* Fixed footer: social icon hit targets are not merely visual. */
+.site-footer{background:#0c0d0df8;border-color:#ffffff33;color:var(--ui-primary)}
+body:has(.site-head) .site-footer{background:#191D21;border-color:var(--ui-line)}
+.footer-social a{
+ width:44px;height:44px;border-color:var(--ui-boundary);
+ color:var(--ui-secondary);border-radius:2px
+}
+.footer-social a:hover{
+ color:var(--ui-action);border-color:var(--ui-action);background:var(--ui-raised)
+}
+/* Explicitly override old header-only teal focus and old footer white rings.
+   Opening Skip remains dark-on-light to preserve the approved entrance treatment. */
+a:focus-visible,button:focus-visible,.site-head :focus-visible,
+.site-footer a:focus-visible,.site-footer button:focus-visible{
+ outline:2px solid var(--ui-action);outline-offset:3px
+}
+.opening-skip:focus-visible{outline:2px solid #10212c;outline-offset:3px}
+@media(max-width:730px){
+ :root{--gutter:1.18rem}
+ body:has(.stage) .grade{background:linear-gradient(0deg,rgba(5,6,7,.97) 0%,rgba(5,6,7,.91) 22%,rgba(5,6,7,.48) 57%,transparent 82%)}
+ body:has(.stage) .intro h1{font-size:clamp(3.65rem,13vw,5.8rem)}
+ body:has(.stage) .intro-copy{font-size:clamp(1rem,4.4vw,1.16rem);line-height:1.42;max-width:35ch}
+ body:has(.stage) .act h2{font-size:clamp(2.35rem,8.5vw,4rem)}
+ body:has(.stage) .focus h2{font-size:clamp(2.05rem,7.7vw,3.1rem)}
+ body:has(.stage) .flight h2{font-size:clamp(2rem,10vw,4.2rem)}
+ body:has(.site-head) h1{font-size:clamp(2.75rem,10vw,4.8rem)}
+ .mast{gap:.25rem}.mast nav{gap:.42rem}.mast nav a{font-size:.76rem}
+ .mast .wordmark img{width:49px}
+ .live .act{max-width:calc(100% - var(--gutter) - 48px)}
+ body:has(.stage) .scroll-note{max-width:29vw;line-height:1.3}
+ .live .stage[data-input-state="flight-hold"] .scroll-note,
+ .live .stage[data-input-state="wait-quiet"] .scroll-note{
+  max-width:29vw;font-size:.6rem;line-height:1.3;letter-spacing:0
+ }
+}
+@media(max-width:350px){
+ body:has(.stage) .intro h1{font-size:3.3rem}
+ body:has(.stage) .focus-questions li{font-size:.9rem}
+ .mast{padding-inline:.7rem}.mast nav{gap:.31rem}.mast nav a{font-size:.7rem}.mast .wordmark img{width:42px}
+}
+@media(max-height:540px) and (min-width:731px){
+ /* Keep chapter buttons inside the short viewport without changing camera or copy. */
+ .live .scene-indicator{top:calc(50% - 114px)}
+}
+
+/* M8: content rhythm only. Retain the model, photo assets, camera and all controls. */
+/* Meet the shared home/mast gutter on ordinary laptop/desktop sizes while
+   retaining a bounded reading canvas on larger displays. */
+body:has(.site-head) .shell{
+ width:min(82rem,calc(100% - 2 * var(--gutter)))
+}
+/* Use normal language-aware soft wrapping; do not add manual line breaks or
+   alter the words. Balance short hero lines and headings; avoid orphan words
+   in longer reading paragraphs. */
+body:has(.site-head) main .hero p{ text-wrap:balance }
+body:has(.site-head) main :is(.card,.role) p{ text-wrap:pretty }
+body:has(.site-head) main :is(.card,.role) p:lang(zh-Hans){text-wrap:balance}
+body:has(.site-head) main :is(h2,h3){ text-wrap:balance }
+body:has(.stage) .act :is(p,li){ text-wrap:balance }
+body:has(.stage) .act:not(.flight) h2{ text-wrap:balance }
+:lang(zh-Hans) :is(main.shell,.act){ line-break:strict;word-break:normal }
+@media(min-width:731px){
+ body:has(.stage) .intro-copy{max-width:43ch}
+}
+@media(min-width:511px) and (max-width:960px){
+ /* Three narrow columns caused highly fragmented reading at tablet widths.
+    Keep topics in source order; the final longer topic can use the full row. */
+ body:has(.site-head) .focus-topics{
+  grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+ .focus-topics>.card:last-child{grid-column:1/-1}
+ .focus-topics>.card:last-child p{max-width:72ch}
+}
+@media(min-width:511px) and (max-width:900px){
+ /* At portrait tablet width, a horizontal date rail fragmented ranges.
+    Use the already-established mobile date-above-role hierarchy. */
+ body:has(.site-head) .role{grid-template-columns:1fr;gap:.65rem}
+}
+body:has(.site-head) .period{ text-wrap:balance }
+@media(max-width:420px){
+ /* Long, compound project names have a different information density from
+    hub titles; scale only the real demo-detail headers at narrow widths. */
+ body:has(.site-head) main:has(.lab-demo-image) .hero h1{
+  font-size:clamp(2.25rem,9.3vw,2.65rem)
+ }
+ body:has(.stage) .focus h2:lang(zh-Hans){max-width:100%}
+}
+@media(max-width:350px) and (max-height:620px){
+ /* Give every live chapter a clear CTA/controls separation on short phones,
+    including intro (which has its own baseline bottom anchor). Preserve
+    the stage, input controller and all non-live reading modes. */
+ .live .act:not(.intro),.live .act.intro{
+  bottom:calc(var(--bar-space) + 3.9rem)
+ }
+ body:has(.stage) .focus h2{font-size:1.9rem;margin-bottom:.55rem}
+ body:has(.stage) .focus-questions li{padding-block:.28rem}
+ body:has(.stage) .focus .field-note{margin-top:.65rem}
+ body:has(.stage) .focus .section-link{margin-top:.42rem}
+}
+
+/* M8 keyboard visibility: make the fixed dock part of the scrollport's
+   safe viewing region. Leave existing top padding (including Career's
+   measured drawer offset) and live home gesture controller untouched. */
+html:not(.live){scroll-padding-bottom:calc(var(--bar-space) + .5rem)}
+
+/* M8-R3: one CTA geometry, distinct action/alternate semantics. The city
+   scene's outlined links retain a dark backing for legibility over the model. */
+body:has(.stage) :is(.flight-career,.explore-routes a),
+body:has(.site-head) main :is(.solid,.quiet){
+ display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+ min-height:44px;min-width:44px;padding:.35rem .82rem;
+ font-size:.94rem;font-weight:550;line-height:1.55;
+ border-width:1px;border-style:solid;border-radius:2px;text-decoration:none
+}
+@media(max-width:730px){
+ body:has(.stage) :is(.flight-career,.explore-routes a),
+ body:has(.site-head) main :is(.solid,.quiet){
+  font-size:.83rem;padding-inline:.55rem
+ }
+}
+body:has(.site-head) main :is(.card > a,.card > div > a,.role > div > a):not(.solid,.quiet){
+ display:inline-flex;align-items:center;min-height:24px;min-width:24px;
+ text-decoration:underline;text-underline-offset:.23em
+}

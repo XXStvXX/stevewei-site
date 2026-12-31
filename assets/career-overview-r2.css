@@ -1,0 +1,28 @@
+/* Only loaded on Career overview. No runtime enhancement => original in-flow navigation. */
+html[data-career-overview-nav] {
+  scroll-padding-top: max(8rem, calc(var(--career-overview-bars, 8rem) + 0.5rem));
+}
+html[data-career-overview-nav] .site-head > .career-overview-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+html[data-career-overview-nav] .career-overview-drawer > .subnav-band {
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 280ms cubic-bezier(.22,.61,.36,1), visibility 0s linear 280ms;
+}
+html[data-career-overview-nav="visible"] .career-overview-drawer > .subnav-band {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-career-overview-nav] .career-overview-drawer > .subnav-band {
+    transition: none;
+  }
+}

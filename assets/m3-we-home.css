@@ -1,0 +1,11 @@
+/* Compact navigation geometry only. All colors live in the M5 semantic layer. */
+@media(max-width:420px){
+ .mast{grid-template-columns:auto minmax(0,1fr) auto;gap:.2rem;padding-inline:.5rem}
+ .mast nav{display:flex;justify-content:center;gap:clamp(.18rem,1vw,.38rem);min-width:0;white-space:nowrap}
+ .mast nav a{font-size:clamp(.67rem,3.1vw,.8rem);white-space:nowrap}
+ .mast .wordmark img{width:44px}
+}
+
+/* Preserve symmetric compact navigation after hiding the dormant language control. */
+.mast .language[hidden]{display:none!important}
+@media(max-width:420px){.mast:has(.language[hidden]){grid-template-columns:44px minmax(0,1fr) 44px}}

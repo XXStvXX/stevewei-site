@@ -1,0 +1,11 @@
+/* Shared mast proportions. The light reader can sit on its own dark substrate. */
+:root{--gutter:clamp(1.25rem,6.45vw,8rem)}
+.mast{height:5.15rem;margin:0;position:fixed;inset:0 0 auto;z-index:8;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;padding:0 var(--gutter);background:linear-gradient(#09121de8,#09121d16);border-bottom:1px solid #9fbece32}.wordmark{width:max-content;display:inline-flex;gap:.6rem;align-items:center;font-weight:650;font-size:1rem;text-decoration:none;letter-spacing:-.035em}.wordmark i{display:inline-block;width:.47rem;height:.47rem;background:#aff5ff;box-shadow:0 0 19px #8adaf7aa}.mast nav{display:flex;gap:clamp(1.1rem,4vw,4.1rem)}.mast nav a{display:inline-flex;min-height:2.7rem;align-items:center;text-decoration:none;color:var(--sub);font-weight:500;font-size:.95rem}.mast nav a:hover,.mast nav a[aria-current]{color:var(--signal)}.language{justify-self:end;min-height:2.65rem;min-width:3rem;border:1px solid var(--edge);border-radius:2px;background:#141f2c96;font-family:Space,Arial,"PingFang SC",sans-serif;font-size:.85rem}.language:hover{background:#273d50;color:var(--signal)}
+@media(max-width:730px){:root{--gutter:1.18rem}.mast{height:4rem;gap:.6rem;padding-inline:var(--gutter)}.mast nav{gap:.65rem}.mast nav a{font-size:.80rem}.wordmark{gap:.36rem;font-size:.91rem}.language{min-width:2.35rem;min-height:2.25rem}.mast .wordmark i{width:.36rem;height:.36rem}}
+@media(max-width:350px){.mast nav{gap:.42rem}.wordmark{font-size:.82rem}}
+@media(max-height:540px) and (min-width:731px){.mast{height:3.7rem}}
+
+.mast .wordmark{min-width:44px;min-height:44px;display:inline-grid;align-content:center}
+.mast .wordmark img{display:block;width:77px;height:auto;filter:invert(1);opacity:.96}
+@media(max-width:730px){.mast .wordmark img{width:57px}}
+@media(max-width:350px){.mast .wordmark img{width:49px}}

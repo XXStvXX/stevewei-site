@@ -1,0 +1,120 @@
+/* M6 R3: real original-model scenic photography; no 3D runtime on hub pages. */
+body:has(.hero-r3){overflow-x:clip}
+body:has(.site-head) main.shell:has(> .hero-r3){padding-block-start:0}
+body:has(.site-head) .hero-r3{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  justify-content:flex-start;align-items:flex-start;max-width:none;
+  --hero-r3-title-top:clamp(5.75rem,18vh,12rem);
+  min-height:clamp(23rem,60vh,45rem);min-height:clamp(23rem,60svh,45rem);
+  padding-block:var(--hero-r3-title-top) 2rem;gap:1.15rem;margin-block-end:clamp(1.85rem,4vw,3.4rem);
+}
+.hero-r3--about{--hero-r3-photo:url(hero-r3/about.webp);--hero-r3-pos:76% 28%}
+.hero-r3--focus{--hero-r3-photo:url(hero-r3/focus.webp);--hero-r3-pos:76% 52%}
+.hero-r3--lab{--hero-r3-photo:url(hero-r3/lab.webp);--hero-r3-pos:61% 33%}
+.hero-r3--career{--hero-r3-photo:url(hero-r3/career.webp);--hero-r3-pos:77% 24%}
+.hero-r3::before,.hero-r3::after{
+  content:"";position:absolute;pointer-events:none;inset-block:0;
+  left:50%;width:100vw;transform:translateX(-50%);
+}
+.hero-r3::before{
+  z-index:-2;background-color:#101112;
+  background-image:linear-gradient(to top,#101112 0%,rgba(16,17,18,.94) 5%,rgba(16,17,18,.36) 21%,transparent 40%),
+    linear-gradient(to right,#101112 0%,rgba(16,17,18,.94) 21%,rgba(16,17,18,.84) 56%,rgba(16,17,18,.30) 80%,rgba(16,17,18,.08) 100%),var(--hero-r3-photo);
+  background-size:100% 100%,100% 100%,cover;
+  background-position:center,center,var(--hero-r3-pos);background-repeat:no-repeat;
+}
+/* Keep the complete skyline and the complete plane/tower composition in wide heroes.
+   The authentic image fills the right edge and hero height; the same scrim blends its left edge. */
+@media(min-width:731px){
+  .hero-r3--about::before,.hero-r3--career::before{
+    background-size:100% 100%,100% 100%,auto 100%;background-position:center,center,right center;
+  }
+}
+.hero-r3::after{
+  z-index:-1;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  mask-image:linear-gradient(to right,#000 0%,#000 37%,transparent 71%);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 37%,transparent 71%);
+}
+body:has(.site-head) .hero-r3 p{max-width:min(49ch,53%)}
+.hero-r3 h1,.hero-r3 p{position:relative;z-index:0}
+@media(max-width:730px){
+  body:has(.site-head) .hero-r3{
+    --hero-r3-title-top:clamp(9.5rem,27vh,14rem);
+    min-height:clamp(25rem,61vh,36rem);min-height:clamp(25rem,61svh,36rem);
+    padding-block:var(--hero-r3-title-top) 1.5rem;gap:.85rem;
+  }
+  body:has(.site-head) .hero-r3 p{max-width:min(54ch,100%)}
+  .hero-r3::before{
+    background-image:linear-gradient(to bottom,rgba(16,17,18,.12) 0%,rgba(16,17,18,.24) calc(var(--hero-r3-title-top) - 5rem),rgba(16,17,18,.86) calc(var(--hero-r3-title-top) - 1rem),#101112 100%),
+      linear-gradient(to right,rgba(16,17,18,.18),transparent 60%),var(--hero-r3-photo);
+    background-position:center,center,var(--hero-r3-pos);background-size:100% 100%,100% 100%,cover;
+  }
+  .hero-r3::after{
+    mask-image:linear-gradient(to top,#000 0%,#000 40%,transparent 76%);
+    -webkit-mask-image:linear-gradient(to top,#000 0%,#000 40%,transparent 76%);
+  }
+}
+/* Narrow viewports: frame the complete skyline and plane/tower above the fixed title. */
+@media(max-width:730px){
+  .hero-r3--about::before,.hero-r3--career::before{
+    background-image:linear-gradient(to bottom,rgba(16,17,18,.12) 0%,rgba(16,17,18,.20) calc(var(--hero-r3-title-top) - 3rem),rgba(16,17,18,.86) calc(var(--hero-r3-title-top) - 1rem),#101112 100%),linear-gradient(to right,rgba(16,17,18,.18),transparent 60%),var(--hero-r3-photo);
+    background-size:100% 100%,100% 100%,auto calc(var(--hero-r3-title-top) + 1rem);
+    background-position:center,center,right top;
+  }
+}
+@media(max-width:550px){
+  .hero-r3--about::before,.hero-r3--career::before{
+    background-size:100% 100%,100% 100%,max(100%,calc((var(--hero-r3-title-top) + 1rem) * 1.77778)) auto;
+    background-position:center,center,77% top;
+  }
+}
+@supports(height:1svh){
+  body:has(.site-head) .hero-r3{--hero-r3-title-top:clamp(5.75rem,18svh,12rem)}
+  @media(max-width:730px){body:has(.site-head) .hero-r3{--hero-r3-title-top:clamp(9.5rem,27svh,14rem)}}
+}
+@media(max-width:380px){body:has(.site-head) .hero-r3{min-height:29rem}}
+@media(forced-colors:active){.hero-r3::before,.hero-r3::after{display:none}}
+
+/* M8: maintain the shared title anchor and original photographs while
+   reducing the artificial minimum-height gap below the introduction. Actual
+   text and Career actions can expand the hero naturally. */
+body:has(.site-head) .hero-r3{
+ min-height:clamp(23rem,58vh,43.5rem);min-height:clamp(23rem,58svh,43.5rem);
+ margin-block-end:clamp(1.4rem,3vw,2.75rem)
+}
+@media(max-width:730px){
+ body:has(.site-head) .hero-r3{
+  min-height:clamp(20rem,48vh,31rem);min-height:clamp(20rem,48svh,31rem)
+ }
+}
+@media(max-width:380px) and (max-height:620px){
+ body:has(.site-head) .hero-r3{
+  --hero-r3-title-top:clamp(8.25rem,24vh,9.5rem);
+  --hero-r3-title-top:clamp(8.25rem,24svh,9.5rem)
+ }
+}
+
+/* Keep the two Career hero actions side by side at the 320px mobile baseline. */
+@media(max-width:350px){
+  .hero-r3--career .actions{column-gap:.5rem}
+}
+/* M9 scenic composition: Focus is the density reference; preserve original
+   skyline/flight subjects and the shared text anchor. */
+@media(min-width:731px){
+ .hero-r3--about::before{
+  background-size:100% 100%,100% 100%,auto 136%;
+  background-position:center,center,right 46%;
+  background-image:linear-gradient(to top,#101112 0%,rgba(16,17,18,.90) 4%,rgba(16,17,18,.28) 16%,transparent 32%),linear-gradient(to right,#101112 0%,rgba(16,17,18,.94) 21%,rgba(16,17,18,.84) 56%,rgba(16,17,18,.30) 80%,rgba(16,17,18,.08) 100%),var(--hero-r3-photo);
+ }
+ .hero-r3--career::before{
+  background-size:100% 100%,100% 100%,auto 125%;
+  background-position:center,center,right 16%;
+  background-image:linear-gradient(to top,#101112 0%,rgba(16,17,18,.94) 4%,rgba(16,17,18,.28) 15%,transparent 29%),linear-gradient(to right,#101112 0%,rgba(16,17,18,.94) 21%,rgba(16,17,18,.84) 56%,rgba(16,17,18,.30) 80%,rgba(16,17,18,.08) 100%),var(--hero-r3-photo);
+ }
+}
+@media(max-width:730px){
+ .hero-r3--about::before,.hero-r3--career::before{
+  background-size:100% 100%,100% 100%,max(100%,calc((var(--hero-r3-title-top) + 1rem) * 2.0)) auto;
+  background-position:center,center,77% top;
+ }
+}

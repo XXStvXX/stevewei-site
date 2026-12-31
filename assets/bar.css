@@ -1,0 +1,12 @@
+/* All real pages share one dock. Its space is reserved even in reading modes. */
+:root{--bar-space:calc(74px + env(safe-area-inset-bottom,0px));}
+body{padding-bottom:var(--bar-space)}
+html.live body{padding-bottom:0}
+.site-footer{position:fixed;z-index:7;left:0;right:0;bottom:0;height:var(--bar-space);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(.35rem,3vw,3rem);padding:0 clamp(.8rem,6.45vw,8rem) env(safe-area-inset-bottom,0px);background:#0b1623f8;border-top:1px solid #9fbfd245;isolation:isolate;color:#e8f1f8}
+.site-footer a:focus-visible,.site-footer button:focus-visible{outline:2px solid #a5eff7;outline-offset:2px}
+.footer-social{grid-row:1;display:flex}.footer-social--left{grid-column:1;justify-self:start}.footer-social--right{grid-column:2;justify-self:end}.footer-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a5c4d34c;border-radius:6px;color:#e8f2f7}.footer-social a:hover{color:#a5eff7;border-color:#a5eff7;background:#142839}.footer-social svg{width:17px;height:17px}
+@media(max-width:730px){
+ :root{--bar-space:calc(57px + env(safe-area-inset-bottom,0px))}
+ .site-footer{grid-template-columns:minmax(44px,1fr) minmax(44px,1fr);padding-inline:.66rem}
+ .footer-social{gap:.18rem}.footer-social a{width:37px;height:38px}.footer-social svg{width:14px;height:14px}
+}
